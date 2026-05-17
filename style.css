@@ -1,0 +1,290 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #e11d48;
+    --primary-hover: #f43f5e;
+    --text-color: #f8fafc;
+    --accent-color: #38bdf8;
+    --gold: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(331,88%,42%,0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(199,89%,48%,0.2) 0px, transparent 50%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass-bg);
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #f43f5e, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(244, 63, 94, 0.3);
+}
+
+.coin-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+}
+
+.coin-icon {
+    font-size: 1.8rem;
+}
+
+#coin-count {
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    min-width: 80px;
+    text-align: right;
+}
+
+.slot-machine {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+}
+
+.message-area {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    text-align: center;
+    min-height: 1.5em;
+    transition: all 0.3s ease;
+}
+
+.message-area.jackpot {
+    font-size: 2rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold);
+    animation: pulse 1s infinite alternate;
+}
+
+.message-area.error {
+    color: var(--primary-color);
+}
+
+.reels-container {
+    display: flex;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.reel {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.reel .symbol {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s linear;
+}
+
+.spinning .symbol {
+    filter: blur(4px);
+    animation: spin-blur 0.1s linear infinite;
+}
+
+.spin-button {
+    background: linear-gradient(135deg, var(--primary-color), #be123c);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-family: inherit;
+    border-radius: 3rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.spin-button .cost {
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.spin-button:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(225, 29, 72, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+}
+
+.spin-button:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
+}
+
+.spin-button:disabled {
+    background: #334155;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.jackpot-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 100px var(--gold);
+    animation: flash 1s ease-out;
+    opacity: 0;
+}
+
+@keyframes spin-blur {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+@keyframes flash {
+    0% { opacity: 1; box-shadow: 0 0 150px var(--gold); }
+    100% { opacity: 0; box-shadow: 0 0 0 var(--gold); }
+}
+
+/* 揃ったリールを強調 */
+.reel.win {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px var(--gold), inset 0 0 15px rgba(251, 191, 36, 0.5);
+    background: linear-gradient(145deg, #422006, #0f172a);
+    animation: bounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ベット額コントロール */
+.bet-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.8rem 1.5rem;
+    border-radius: 2rem;
+    border: 1px solid var(--glass-border);
+    margin-bottom: -1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.bet-label {
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-right: 0.5rem;
+}
+
+.bet-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 1.5rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bet-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.bet-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-hover);
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+    transform: scale(1.05);
+}

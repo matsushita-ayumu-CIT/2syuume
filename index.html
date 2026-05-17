@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Casino Slot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NEON SLOT</h1>
+            <div class="coin-display">
+                <span class="coin-icon">🪙</span>
+                <span id="coin-count">1000</span>
+            </div>
+        </header>
+
+        <main class="slot-machine">
+            <div class="message-area" id="message">PRESS SPIN TO PLAY</div>
+            
+            <div class="reels-container">
+                <div class="reel" id="reel-1"><div class="symbol">🍒</div></div>
+                <div class="reel" id="reel-2"><div class="symbol">🍋</div></div>
+                <div class="reel" id="reel-3"><div class="symbol">💎</div></div>
+            </div>
+
+            <div class="bet-controls">
+                <span class="bet-label">BET:</span>
+                <button class="bet-btn active" data-bet="50">50</button>
+                <button class="bet-btn" data-bet="100">100</button>
+                <button class="bet-btn" data-bet="500">500</button>
+                <button class="bet-btn" data-bet="1000">1000</button>
+            </div>
+
+            <button id="spin-btn" class="spin-button">
+                SPIN <span class="cost">(-50)</span>
+            </button>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
